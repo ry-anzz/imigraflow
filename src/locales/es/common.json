@@ -1,0 +1,44 @@
+{
+  "app_name": "Imigraflow",
+  "buttons": {
+    "login": "Iniciar Sesión",
+    "signup": "Comenzar Ahora",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "logout": "Salir",
+    "continue": "Continuar",
+    "send": "Enviar",
+    "close": "Cerrar"
+  },
+  "navigation": {
+    "conversations": "Conversaciones",
+    "inbox": "Bandeja de Entrada",
+    "transferred": "Transferidas",
+    "management": "Gestión",
+    "contacts": "Contactos",
+    "users": "Usuarios",
+    "settings": "Configuración",
+    "whatsapp": "WhatsApp",
+    "ai_config": "Configuración IA",
+    "scheduling": "Programación",
+    "history": "Historial",
+    "billing": "Facturación"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "welcome": "Bienvenido",
+    "email": "Correo Electrónico",
+    "password": "Contraseña",
+    "name": "Nombre",
+    "company": "Empresa",
+    "coming_soon": "Próximamente"
+  },
+  "profile": {
+    "title": "Perfil",
+    "edit": "Editar Perfil",
+    "save_success": "Perfil actualizado con éxito"
+  }
+}

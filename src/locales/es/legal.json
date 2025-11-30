@@ -1,0 +1,88 @@
+{
+  "privacy": {
+    "title": "Política de Privacidad",
+    "updated": "Última actualización",
+    "intro": "Esta Política de Privacidad describe cómo Imigraflow recopila, usa y protege su información personal.",
+    "sections": {
+      "collection": {
+        "title": "1. Información que Recopilamos",
+        "content": "Recopilamos información que usted nos proporciona directamente, incluyendo nombre, correo electrónico, teléfono y datos de uso de la plataforma."
+      },
+      "usage": {
+        "title": "2. Cómo Usamos su Información",
+        "content": "Utilizamos su información para proporcionar y mejorar nuestros servicios, procesar transacciones y comunicarnos con usted."
+      },
+      "sharing": {
+        "title": "3. Compartir Información",
+        "content": "No vendemos su información personal. Compartimos solo cuando es necesario para proporcionar nuestros servicios."
+      },
+      "security": {
+        "title": "4. Seguridad",
+        "content": "Implementamos medidas de seguridad para proteger su información contra acceso no autorizado."
+      },
+      "rights": {
+        "title": "5. Sus Derechos",
+        "content": "Tiene derecho a acceder, corregir o eliminar su información personal."
+      },
+      "contact": {
+        "title": "6. Contacto",
+        "content": "Para cuestiones sobre privacidad, contáctenos en contacto@imigraflow.com"
+      }
+    }
+  },
+  "terms": {
+    "title": "Términos de Servicio",
+    "updated": "Última actualización",
+    "intro": "Al usar Imigraflow, usted acepta estos términos.",
+    "sections": {
+      "acceptance": {
+        "title": "1. Aceptación de los Términos",
+        "content": "Al acceder y usar este servicio, usted acepta y se compromete a cumplir estos términos."
+      },
+      "service": {
+        "title": "2. Descripción del Servicio",
+        "content": "Imigraflow proporciona automatización de atención vía WhatsApp usando inteligencia artificial."
+      },
+      "account": {
+        "title": "3. Cuenta y Responsabilidades",
+        "content": "Usted es responsable de mantener la confidencialidad de sus credenciales de acceso."
+      },
+      "usage": {
+        "title": "4. Uso Aceptable",
+        "content": "Usted acepta usar el servicio solo para fines legales y de acuerdo con estos términos."
+      },
+      "payment": {
+        "title": "5. Planes y Pagos",
+        "content": "Los pagos se procesan según el plan elegido. Las cancelaciones siguen nuestra política de reembolso."
+      },
+      "ip": {
+        "title": "6. Propiedad Intelectual",
+        "content": "Todo el contenido y tecnología de Imigraflow son propiedad exclusiva de la empresa."
+      },
+      "whatsapp": {
+        "title": "7. Integración WhatsApp",
+        "content": "El uso de WhatsApp está sujeto a los términos de Meta. Debe tener una cuenta Business válida."
+      },
+      "liability": {
+        "title": "8. Limitación de Responsabilidad",
+        "content": "Imigraflow no se responsabiliza por daños indirectos resultantes del uso del servicio."
+      },
+      "termination": {
+        "title": "9. Suspensión y Terminación",
+        "content": "Podemos suspender o terminar su cuenta por violación de estos términos."
+      },
+      "changes": {
+        "title": "10. Modificaciones",
+        "content": "Nos reservamos el derecho de modificar estos términos. Los cambios serán comunicados por correo electrónico."
+      },
+      "law": {
+        "title": "11. Ley Aplicable",
+        "content": "Estos términos se rigen por las leyes de Brasil."
+      },
+      "contact": {
+        "title": "12. Contacto",
+        "content": "Para cuestiones legales, contacte juridico@imigraflow.com"
+      }
+    }
+  }
+}

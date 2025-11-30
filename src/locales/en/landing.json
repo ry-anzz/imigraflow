@@ -1,0 +1,189 @@
+{
+  "hero": {
+    "badge": "Intelligent Customer Service Automation",
+    "title": "AI-powered customer service that",
+    "title_highlight": "sells while you sleep",
+    "description": "Automate 80% of your WhatsApp customer service with our AI trained to convert leads into customers. Serve 24/7 without hiring more staff.",
+    "cta_primary": "Start Free",
+    "cta_secondary": "See How It Works"
+  },
+  "before_after": {
+    "title": "Before vs After",
+    "before": {
+      "title": "Without AutoAtende",
+      "items": [
+        "Lost sales outside business hours",
+        "Team overwhelmed with repetitive questions",
+        "Slow response time frustrates customers",
+        "High costs with agents"
+      ]
+    },
+    "after": {
+      "title": "With Imigraflow",
+      "items": [
+        "24/7 sales even while sleeping",
+        "AI responds instantly",
+        "Team focuses on complex cases",
+        "Save up to 70% on costs"
+      ]
+    }
+  },
+  "how_it_works": {
+    "title": "How It Works",
+    "subtitle": "3 simple steps to automate your customer service",
+    "steps": [
+      {
+        "title": "Connect your WhatsApp",
+        "description": "Quick and secure integration in less than 2 minutes"
+      },
+      {
+        "title": "Train your AI",
+        "description": "Configure personalized responses and service flows"
+      },
+      {
+        "title": "Let the AI work",
+        "description": "Automatic and intelligent service 24/7"
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Why choose Imigraflow?",
+    "items": [
+      {
+        "title": "AI that Sells",
+        "description": "Our AI doesn't just respond, it qualifies leads and closes sales automatically"
+      },
+      {
+        "title": "24/7 Service",
+        "description": "Never lose a customer again for not being available"
+      },
+      {
+        "title": "Real Savings",
+        "description": "Reduce service costs by up to 70% without losing quality"
+      },
+      {
+        "title": "Easy Integration",
+        "description": "Set up in minutes, no technical knowledge required"
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "What our customers say",
+    "items": [
+      {
+        "name": "Carlos Silva",
+        "role": "CEO, VendaMais",
+        "text": "We increased sales by 40% in the first month. The AI responds better than some human agents!"
+      },
+      {
+        "name": "Maria Santos",
+        "role": "Manager, ConsultaFácil",
+        "text": "We saved $15,000/month on service. ROI was achieved in less than 2 weeks."
+      },
+      {
+        "name": "John Oliveira",
+        "role": "Founder, ImigraSuport",
+        "text": "Now we serve customers while we sleep. Game changer for our business!"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Plans and Pricing",
+    "subtitle": "Choose the ideal plan for your business",
+    "billing": {
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "save": "Save 20%"
+    },
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$297",
+        "period": "/month",
+        "description": "Ideal for small businesses",
+        "features": [
+          "Up to 1,000 conversations/month",
+          "1 WhatsApp number",
+          "Configurable basic AI",
+          "Basic reports",
+          "Email support"
+        ],
+        "cta": "Start Now"
+      },
+      {
+        "name": "Professional",
+        "price": "$697",
+        "period": "/month",
+        "description": "For growing businesses",
+        "popular": "Most Popular",
+        "features": [
+          "Up to 5,000 conversations/month",
+          "3 WhatsApp numbers",
+          "Advanced AI + personalized training",
+          "Complete reports + analytics",
+          "Priority support",
+          "CRM integration"
+        ],
+        "cta": "Start Free Trial"
+      },
+      {
+        "name": "Enterprise",
+        "price": "Custom",
+        "period": "",
+        "description": "For large operations",
+        "features": [
+          "Unlimited conversations",
+          "Unlimited numbers",
+          "Custom AI + dedicated consulting",
+          "Complete API",
+          "Dedicated success manager",
+          "Guaranteed SLA"
+        ],
+        "cta": "Talk to Sales"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "question": "How does the WhatsApp integration work?",
+        "answer": "We use the official WhatsApp Business API. The integration is simple and follows all Meta guidelines."
+      },
+      {
+        "question": "Can the AI really sell?",
+        "answer": "Yes! Our AI is trained to qualify leads, answer objections, and guide the customer to closing. You configure the products/services and the AI takes care of the rest."
+      },
+      {
+        "question": "Can I train the AI with my own responses?",
+        "answer": "Absolutely! You can customize all responses and create specific flows for your business."
+      },
+      {
+        "question": "What if the AI doesn't know how to answer something?",
+        "answer": "The conversation is automatically transferred to a human agent. You have full control of the process."
+      },
+      {
+        "question": "How long does it take to set up?",
+        "answer": "Basic setup takes less than 10 minutes. For advanced optimization, we offer dedicated support."
+      }
+    ]
+  },
+  "final_cta": {
+    "title": "Ready to Revolutionize Your Customer Service?",
+    "subtitle": "Join hundreds of companies that have already automated their sales",
+    "cta": "Start 14-Day Free Trial"
+  },
+  "footer": {
+    "description": "AI-powered customer service automation platform for WhatsApp.",
+    "company": "Company",
+    "links": {
+      "about": "About",
+      "pricing": "Pricing",
+      "contact": "Contact"
+    },
+    "legal": "Legal",
+    "support": "Support",
+    "rights": "All rights reserved.",
+    "whatsapp_disclaimer": "This product is not affiliated with, associated with, endorsed by, or sponsored by Meta Platforms, Inc. (formerly Facebook, Inc.) or WhatsApp LLC. WhatsApp is a registered trademark of WhatsApp LLC, a subsidiary of Meta Platforms, Inc."
+  }
+}

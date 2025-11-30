@@ -1,0 +1,89 @@
+{
+  "welcome": "Bem-vindo ao",
+  "role": "Função",
+  "roles": {
+    "owner": "Proprietário",
+    "admin": "Administrador",
+    "atendente": "Atendente"
+  },
+  "tenant_info": {
+    "title": "Informações do Tenant",
+    "id": "ID do Tenant",
+    "name": "Nome",
+    "slug": "Slug"
+  },
+  "user_info": {
+    "title": "Sua Função",
+    "description": "Você está logado como"
+  },
+  "system_info": {
+    "title": "Sistema",
+    "version": "Versão",
+    "environment": "Ambiente"
+  },
+  "next_steps": {
+    "title": "Próximos Passos",
+    "items": [
+      "Configure seu perfil",
+      "Adicione membros da equipe",
+      "Configure integrações",
+      "Comece a usar o sistema"
+    ]
+  },
+  "pages": {
+    "inbox": {
+      "title": "Inbox",
+      "empty": "Nenhuma conversa ativa"
+    },
+    "transferred": {
+      "title": "Conversas Transferidas",
+      "empty": "Nenhuma conversa transferida"
+    },
+    "contacts": {
+      "title": "Contatos",
+      "empty": "Nenhum contato cadastrado"
+    },
+    "users": {
+      "title": "Usuários",
+      "empty": "Nenhum usuário cadastrado"
+    },
+    "ai_config": {
+      "title": "Configuração da IA",
+      "description": "Configure o comportamento da IA"
+    },
+    "whatsapp": {
+      "title": "Configuração WhatsApp",
+      "description": "Configure sua conta WhatsApp Business",
+      "errors": {
+        "oauth_failed": "Erro na conexão com o Meta",
+        "check_config": "Verifique as configurações no Meta Developer Console usando o guia abaixo.",
+        "no_user": "Usuário não autenticado. Faça login novamente."
+      },
+      "checklist": {
+        "title": "Guia de Configuração",
+        "description": "Configure o Meta Developer Console seguindo este checklist",
+        "alert": "Todas as configurações abaixo devem estar corretas no Meta Developer Console para a conexão funcionar.",
+        "auto_configured": "Valores Configurados Automaticamente",
+        "manual_checks": "Verificações Manuais Necessárias",
+        "app_id": "App ID",
+        "config_id": "Config ID",
+        "webhook_url": "Webhook URL",
+        "redirect_uri": "OAuth Redirect URI",
+        "copy": "Copiar",
+        "app_secret": "META_APP_SECRET configurado",
+        "app_secret_desc": "Verifique se o secret está configurado corretamente no sistema",
+        "verify_token": "META_WEBHOOK_VERIFY_TOKEN configurado",
+        "verify_token_desc": "O Verify Token deve corresponder ao configurado no Meta Developer Console",
+        "app_status": "App em modo Live ou você é testador",
+        "app_status_desc": "Se o app está em Development, adicione seu email como testador em Roles > Roles",
+        "permissions": "Permissões aprovadas",
+        "permissions_desc": "whatsapp_business_management e whatsapp_business_messaging devem estar aprovadas em App Review",
+        "open_meta_console": "Abrir Meta Developer Console"
+      }
+    },
+    "billing": {
+      "title": "Cobrança",
+      "description": "Gerencie sua assinatura e pagamentos"
+    }
+  }
+}

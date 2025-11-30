@@ -1,0 +1,189 @@
+{
+  "hero": {
+    "badge": "Automação Inteligente de Atendimento",
+    "title": "Atendimento com IA que",
+    "title_highlight": "vende enquanto você dorme",
+    "description": "Automatize 80% do seu atendimento no WhatsApp com nossa IA treinada para converter leads em clientes. Atenda 24/7 sem contratar mais pessoas.",
+    "cta_primary": "Começar Grátis",
+    "cta_secondary": "Ver Como Funciona"
+  },
+  "before_after": {
+    "title": "Antes vs Depois do",
+    "before": {
+      "title": "Sem AutoAtende",
+      "items": [
+        "Perda de vendas fora do horário comercial",
+        "Equipe sobrecarregada com perguntas repetitivas",
+        "Tempo de resposta lento frustra clientes",
+        "Custos altos com atendentes"
+      ]
+    },
+    "after": {
+      "title": "Com Imigraflow",
+      "items": [
+        "Vendas 24/7 mesmo dormindo",
+        "IA responde instantaneamente",
+        "Equipe foca em casos complexos",
+        "Economize até 70% em custos"
+      ]
+    }
+  },
+  "how_it_works": {
+    "title": "Como Funciona",
+    "subtitle": "3 passos simples para automatizar seu atendimento",
+    "steps": [
+      {
+        "title": "Conecte seu WhatsApp",
+        "description": "Integração rápida e segura em menos de 2 minutos"
+      },
+      {
+        "title": "Treine sua IA",
+        "description": "Configure respostas personalizadas e fluxos de atendimento"
+      },
+      {
+        "title": "Deixe a IA trabalhar",
+        "description": "Atendimento automático e inteligente 24/7"
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Por que escolher o Imigraflow?",
+    "items": [
+      {
+        "title": "IA que Vende",
+        "description": "Nossa IA não só responde, ela qualifica leads e fecha vendas automaticamente"
+      },
+      {
+        "title": "Atendimento 24/7",
+        "description": "Nunca mais perca um cliente por não estar disponível"
+      },
+      {
+        "title": "Economia Real",
+        "description": "Reduza custos de atendimento em até 70% sem perder qualidade"
+      },
+      {
+        "title": "Integração Fácil",
+        "description": "Configure em minutos, sem necessidade de conhecimento técnico"
+      }
+    ]
+  },
+  "testimonials": {
+    "title": "O que nossos clientes dizem",
+    "items": [
+      {
+        "name": "Carlos Silva",
+        "role": "CEO, VendaMais",
+        "text": "Aumentamos as vendas em 40% no primeiro mês. A IA responde melhor que alguns atendentes humanos!"
+      },
+      {
+        "name": "Maria Santos",
+        "role": "Gerente, ConsultaFácil",
+        "text": "Economizamos R$ 15.000/mês em atendimento. O ROI foi atingido em menos de 2 semanas."
+      },
+      {
+        "name": "João Oliveira",
+        "role": "Fundador, ImigraSuport",
+        "text": "Agora atendemos clientes enquanto dormimos. Game changer para o nosso negócio!"
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Planos e Preços",
+    "subtitle": "Escolha o plano ideal para seu negócio",
+    "billing": {
+      "monthly": "Mensal",
+      "annual": "Anual",
+      "save": "Economize 20%"
+    },
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "R$ 297",
+        "period": "/mês",
+        "description": "Ideal para pequenos negócios",
+        "features": [
+          "Até 1.000 conversas/mês",
+          "1 número WhatsApp",
+          "IA básica configurável",
+          "Relatórios básicos",
+          "Suporte por email"
+        ],
+        "cta": "Começar Agora"
+      },
+      {
+        "name": "Professional",
+        "price": "R$ 697",
+        "period": "/mês",
+        "description": "Para negócios em crescimento",
+        "popular": "Mais Popular",
+        "features": [
+          "Até 5.000 conversas/mês",
+          "3 números WhatsApp",
+          "IA avançada + treinamento personalizado",
+          "Relatórios completos + analytics",
+          "Suporte prioritário",
+          "Integração com CRM"
+        ],
+        "cta": "Começar Teste Grátis"
+      },
+      {
+        "name": "Enterprise",
+        "price": "Custom",
+        "period": "",
+        "description": "Para grandes operações",
+        "features": [
+          "Conversas ilimitadas",
+          "Números ilimitados",
+          "IA personalizada + consultoria dedicada",
+          "API completa",
+          "Gerente de sucesso dedicado",
+          "SLA garantido"
+        ],
+        "cta": "Falar com Vendas"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Perguntas Frequentes",
+    "items": [
+      {
+        "question": "Como funciona a integração com WhatsApp?",
+        "answer": "Usamos a API oficial do WhatsApp Business. A integração é simples e segue todas as diretrizes da Meta."
+      },
+      {
+        "question": "A IA pode realmente vender?",
+        "answer": "Sim! Nossa IA é treinada para qualificar leads, responder objeções e conduzir o cliente até o fechamento. Você configura os produtos/serviços e a IA cuida do resto."
+      },
+      {
+        "question": "Posso treinar a IA com minhas próprias respostas?",
+        "answer": "Absolutamente! Você pode personalizar todas as respostas e criar fluxos específicos para seu negócio."
+      },
+      {
+        "question": "E se a IA não souber responder algo?",
+        "answer": "A conversa é transferida automaticamente para um atendente humano. Você tem controle total do processo."
+      },
+      {
+        "question": "Quanto tempo leva para configurar?",
+        "answer": "A configuração básica leva menos de 10 minutos. Para otimização avançada, oferecemos suporte dedicado."
+      }
+    ]
+  },
+  "final_cta": {
+    "title": "Pronto para Revolucionar seu Atendimento?",
+    "subtitle": "Junte-se a centenas de empresas que já automatizaram suas vendas",
+    "cta": "Começar Teste Grátis de 14 Dias"
+  },
+  "footer": {
+    "description": "Plataforma de automação de atendimento com IA para WhatsApp.",
+    "company": "Empresa",
+    "links": {
+      "about": "Sobre",
+      "pricing": "Preços",
+      "contact": "Contato"
+    },
+    "legal": "Legal",
+    "support": "Suporte",
+    "rights": "Todos os direitos reservados.",
+    "whatsapp_disclaimer": "Este produto não é afiliado, associado, endossado ou patrocinado pela Meta Platforms, Inc. (anteriormente Facebook, Inc.) ou WhatsApp LLC. WhatsApp é uma marca registrada da WhatsApp LLC, uma subsidiária da Meta Platforms, Inc."
+  }
+}

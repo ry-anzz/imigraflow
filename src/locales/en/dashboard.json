@@ -1,0 +1,89 @@
+{
+  "welcome": "Welcome to",
+  "role": "Role",
+  "roles": {
+    "owner": "Owner",
+    "admin": "Administrator",
+    "atendente": "Agent"
+  },
+  "tenant_info": {
+    "title": "Tenant Information",
+    "id": "Tenant ID",
+    "name": "Name",
+    "slug": "Slug"
+  },
+  "user_info": {
+    "title": "Your Role",
+    "description": "You are logged in as"
+  },
+  "system_info": {
+    "title": "System",
+    "version": "Version",
+    "environment": "Environment"
+  },
+  "next_steps": {
+    "title": "Next Steps",
+    "items": [
+      "Set up your profile",
+      "Add team members",
+      "Configure integrations",
+      "Start using the system"
+    ]
+  },
+  "pages": {
+    "inbox": {
+      "title": "Inbox",
+      "empty": "No active conversations"
+    },
+    "transferred": {
+      "title": "Transferred Conversations",
+      "empty": "No transferred conversations"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "empty": "No registered contacts"
+    },
+    "users": {
+      "title": "Users",
+      "empty": "No registered users"
+    },
+    "ai_config": {
+      "title": "AI Configuration",
+      "description": "Configure AI behavior"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Configuration",
+      "description": "Configure your WhatsApp Business account",
+      "errors": {
+        "oauth_failed": "Meta connection error",
+        "check_config": "Check the settings in Meta Developer Console using the guide below.",
+        "no_user": "User not authenticated. Please log in again."
+      },
+      "checklist": {
+        "title": "Configuration Guide",
+        "description": "Configure Meta Developer Console following this checklist",
+        "alert": "All settings below must be correct in Meta Developer Console for the connection to work.",
+        "auto_configured": "Automatically Configured Values",
+        "manual_checks": "Required Manual Checks",
+        "app_id": "App ID",
+        "config_id": "Config ID",
+        "webhook_url": "Webhook URL",
+        "redirect_uri": "OAuth Redirect URI",
+        "copy": "Copy",
+        "app_secret": "META_APP_SECRET configured",
+        "app_secret_desc": "Verify the secret is correctly configured in the system",
+        "verify_token": "META_WEBHOOK_VERIFY_TOKEN configured",
+        "verify_token_desc": "The Verify Token must match the one configured in Meta Developer Console",
+        "app_status": "App in Live mode or you are a tester",
+        "app_status_desc": "If the app is in Development, add your email as a tester in Roles > Roles",
+        "permissions": "Permissions approved",
+        "permissions_desc": "whatsapp_business_management and whatsapp_business_messaging must be approved in App Review",
+        "open_meta_console": "Open Meta Developer Console"
+      }
+    },
+    "billing": {
+      "title": "Billing",
+      "description": "Manage your subscription and payments"
+    }
+  }
+}
