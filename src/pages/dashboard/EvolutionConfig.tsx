@@ -20,17 +20,22 @@ export default function EvolutionConfig() {
   const [showQrModal, setShowQrModal] = useState(false);
   const [selectedInstance, setSelectedInstance] = useState<any>(null);
 
-  const handleCreateInstance = async () => {
+ const handleCreateInstance = async () => {
     if (!user) return;
     
+    // 1. Busca o ID da empresa (tenant_id) do usuário logado
     const { data: profile } = await supabase
       .from('profiles')
       .select('tenant_id')
       .eq('id', user.id)
       .single();
 
-    if (profile) {
+    if (profile && profile.tenant_id) {
+      // 2. Envia o ID real para o robô iniciar com a configuração certa
+      console.log("Iniciando robô para empresa:", profile.tenant_id);
       await createInstance.mutateAsync(profile.tenant_id);
+    } else {
+      console.error("Perfil ou Tenant não encontrado");
     }
   };
 

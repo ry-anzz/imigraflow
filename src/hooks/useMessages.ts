@@ -1,73 +1,31 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
-import { useEffect } from "react";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 
-export interface Message {
-  id: string;
-  conversation_id: string;
-  sender_type: "customer" | "ai" | "agent";
-  sender_id: string | null;
-  content: string;
-  media_url: string | null;
-  message_type: "text" | "image" | "audio" | "video" | "document";
-  is_read: boolean;
-  sent_at: string;
-  sender_profile?: {
-    full_name: string | null;
-  } | null;
-}
-
-export const useMessages = (conversationId: string | null) => {
+export const useMessages = (conversationId?: string) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  const query = useQuery({
+  // Buscar mensagens (mantém igual)
+  const { data: messages, isLoading } = useQuery({
     queryKey: ["messages", conversationId],
     queryFn: async () => {
       if (!conversationId) return [];
-
+      
       const { data, error } = await supabase
         .from("messages")
-        .select(`
-          *,
-          sender_profile:profiles!messages_sender_id_fkey(full_name)
-        `)
+        .select("*")
         .eq("conversation_id", conversationId)
         .order("sent_at", { ascending: true });
 
       if (error) throw error;
-      return data as Message[];
+      return data;
     },
-    enabled: !!conversationId && !!user,
+    enabled: !!conversationId,
   });
 
-  // Subscribe to realtime updates
-  useEffect(() => {
-    if (!conversationId || !user) return;
-
-    const channel = supabase
-      .channel(`messages-${conversationId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `conversation_id=eq.${conversationId}`,
-        },
-        () => {
-          query.refetch();
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [conversationId, user, query]);
-
+  // --- AQUI ESTÁ A CORREÇÃO DO ENVIO ---
   const sendMessage = useMutation({
     mutationFn: async ({
       content,
@@ -80,24 +38,57 @@ export const useMessages = (conversationId: string | null) => {
       tenantId: string;
       mediaUrl?: string;
     }) => {
+      if (!user) throw new Error("Usuário não autenticado");
+
+      // 1. Salva no Banco (Para aparecer na tela imediatamente)
       const { data, error } = await supabase
         .from("messages")
         .insert([{
           conversation_id: convId,
           tenant_id: tenantId,
           sender_type: "agent",
-          sender_id: user?.id || null,
+          sender_id: user.id,
           content,
           media_url: mediaUrl || null,
           message_type: mediaUrl ? "image" : "text",
           provider: 'evolution',
-          twilio_status: "sending",
+          is_read: true 
         }])
         .select()
         .single();
 
       if (error) throw error;
 
+      // 2. MANDA O COMANDO PARA O SEU ROBÔ LOCAL (O Pulo do Gato 🐱)
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const token = session?.access_token;
+
+        if (token) {
+            console.log("Enviando comando para o robô local...");
+            
+            // Chama a API que criamos no Node.js
+            const response = await fetch('http://localhost:3000/send-message', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` 
+                },
+                body: JSON.stringify({ conversationId: convId, content, tenantId: tenantId })
+            });
+
+            if (!response.ok) {
+                const err = await response.json();
+                console.error("Erro no robô:", err);
+                toast.error("Erro ao enviar no WhatsApp: " + (err.erro || err.message));
+            }
+        }
+      } catch (e) {
+        console.error("Falha ao conectar com o robô:", e);
+        toast.error("O Robô parece estar desligado! Verifique o terminal.");
+      }
+
+      // 3. Atualiza a conversa (Última mensagem)
       await supabase
         .from("conversations")
         .update({
@@ -106,39 +97,17 @@ export const useMessages = (conversationId: string | null) => {
         })
         .eq("id", convId);
 
-      const { error: sendError } = await supabase.functions.invoke(
-        'send-evolution-message',
-        {
-          body: {
-            messageId: data.id,
-            conversationId: convId,
-            content,
-            mediaUrl,
-          }
-        }
-      );
-
-      if (sendError) throw sendError;
-
       return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["messages", conversationId] });
       queryClient.invalidateQueries({ queryKey: ["conversations"] });
     },
-    onError: () => {
-      toast({
-        title: "Erro ao enviar mensagem",
-        description: "Tente novamente.",
-        variant: "destructive",
-      });
+    onError: (error) => {
+      console.error("Erro no envio:", error);
+      toast.error("Erro ao salvar mensagem.");
     },
   });
 
-  return {
-    messages: query.data ?? [],
-    isLoading: query.isLoading,
-    error: query.error,
-    sendMessage,
-  };
+  return { messages, isLoading, sendMessage };
 };
