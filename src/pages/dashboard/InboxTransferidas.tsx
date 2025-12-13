@@ -103,9 +103,9 @@ export default function InboxTransferidas() {
   };
 
   return (
-    <div className="h-[calc(100vh-8rem)] flex gap-4">
+    <div className="h-[calc(100vh-8rem)] flex flex-col md:flex-row gap-4 p-2 md:p-0">
       {/* Lista de Conversas */}
-      <div className="w-80 border rounded-lg flex flex-col bg-card">
+      <div className="w-full md:w-80 border rounded-lg flex flex-col bg-card order-1 md:order-none">
         <div className="p-4 border-b space-y-4">
           <h2 className="font-semibold text-lg">Conversas Transferidas</h2>
           <div className="relative">
@@ -133,7 +133,7 @@ export default function InboxTransferidas() {
       </div>
 
       {/* Thread de Mensagens */}
-      <div className="flex-1 border rounded-lg flex flex-col bg-card">
+      <div className="flex-1 border rounded-lg flex flex-col bg-card order-3 md:order-none">
         {selectedConversation ? (
           <>
             <div className="p-4 border-b space-y-2">
@@ -159,7 +159,11 @@ export default function InboxTransferidas() {
               </div>
             </div>
 
-            <MessageThread messages={messages} isLoading={messagesLoading} />
+            <MessageThread
+              messages={messages}
+              isLoading={messagesLoading}
+              conversationId={selectedConversation.id}
+            />
 
             <MessageInput
               onSend={handleSendMessage}
@@ -168,7 +172,7 @@ export default function InboxTransferidas() {
           </>
         ) : (
           <div className="flex-1 flex items-center justify-center">
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-center px-4">
               Selecione uma conversa para começar
             </p>
           </div>
@@ -176,7 +180,7 @@ export default function InboxTransferidas() {
       </div>
 
       {/* Painel de Informações */}
-      <div className="w-80">
+      <div className="w-full md:w-80 order-2 md:order-none">
         <ContactPanel
           conversation={selectedConversation}
           onClose={handleClose}

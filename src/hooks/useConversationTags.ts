@@ -1,134 +1,122 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
-export interface ConversationTag {
-  id: string;
-  tenant_id: string;
-  name: string;
-  color: string;
-  category: 'case_type' | 'status' | 'priority' | 'custom' | null;
-  created_at: string;
-  updated_at: string;
-}
+// Tags pré-definidas para manter a organização visual (já que não temos tabela de cores)
+export const PREDEFINED_TAGS = [
+  { name: 'Novo Cliente', color: '#2563eb' }, // Azul
+  { name: 'Lead Quente', color: '#dc2626' },  // Vermelho
+  { name: 'Aguardando', color: '#d97706' },   // Laranja
+  { name: 'Fechado', color: '#16a34a' },      // Verde
+  { name: 'Importante', color: '#9333ea' },   // Roxo
+];
 
 export const useConversationTags = (conversationId?: string) => {
-  const { user } = useAuth();
   const queryClient = useQueryClient();
 
-  // Get all available tags for tenant
-  const availableTags = useQuery({
-    queryKey: ['conversation-tags'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('conversation_tags')
-        .select('*')
-        .order('category', { ascending: true })
-        .order('name', { ascending: true });
-
-      if (error) throw error;
-      return data as ConversationTag[];
-    },
-    enabled: !!user,
-  });
-
-  // Get tags for specific conversation
+  // 1. Busca as tags atuais do contato vinculado à conversa
   const conversationTags = useQuery({
-    queryKey: ['conversation-tags', conversationId],
+    queryKey: ['contact-tags', conversationId],
     queryFn: async () => {
       if (!conversationId) return [];
 
-      const { data, error } = await supabase
-        .from('conversation_tag_relations')
-        .select('tag_id, conversation_tags(*)')
-        .eq('conversation_id', conversationId);
+      // Busca o contato através da conversa
+      const { data: conversation, error } = await supabase
+        .from('conversations')
+        .select(`
+          contact_id,
+          contacts (
+            tags
+          )
+        `)
+        .eq('id', conversationId)
+        .single();
 
       if (error) throw error;
-      return (data?.map(d => d.conversation_tags) || []) as ConversationTag[];
+      
+      // Retorna o array de tags (strings) ou array vazio
+      return conversation?.contacts?.tags || [];
     },
-    enabled: !!user && !!conversationId,
+    enabled: !!conversationId,
   });
 
-  // Add tag to conversation
+  // 2. Adicionar Tag (Atualiza o array no banco)
   const addTag = useMutation({
-    mutationFn: async ({ conversationId, tagId }: { conversationId: string; tagId: string }) => {
+    mutationFn: async ({ tag }: { tag: string }) => {
+      if (!conversationId) return;
+
+      // Primeiro, pegamos as tags atuais
+      const currentTags = conversationTags.data || [];
+      if (currentTags.includes(tag)) return; // Evita duplicados
+
+      const newTags = [...currentTags, tag];
+
+      // Busca o ID do contato
+      const { data: conv } = await supabase
+        .from('conversations')
+        .select('contact_id')
+        .eq('id', conversationId)
+        .single();
+
+      if (!conv) throw new Error("Conversa sem contato");
+
+      // Salva no banco
       const { error } = await supabase
-        .from('conversation_tag_relations')
-        .insert({ conversation_id: conversationId, tag_id: tagId, created_by: user?.id });
+        .from('contacts')
+        .update({ tags: newTags })
+        .eq('id', conv.contact_id);
 
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['conversation-tags'] });
+      queryClient.invalidateQueries({ queryKey: ['contact-tags'] });
       toast.success('Tag adicionada');
     },
-    onError: () => {
-      toast.error('Erro ao adicionar tag');
-    },
+    onError: () => toast.error('Erro ao salvar tag'),
   });
 
-  // Remove tag from conversation
+  // 3. Remover Tag
   const removeTag = useMutation({
-    mutationFn: async ({ conversationId, tagId }: { conversationId: string; tagId: string }) => {
+    mutationFn: async ({ tag }: { tag: string }) => {
+      if (!conversationId) return;
+
+      const currentTags = conversationTags.data || [];
+      const newTags = currentTags.filter(t => t !== tag);
+
+      const { data: conv } = await supabase
+        .from('conversations')
+        .select('contact_id')
+        .eq('id', conversationId)
+        .single();
+
+      if (!conv) return;
+
       const { error } = await supabase
-        .from('conversation_tag_relations')
-        .delete()
-        .eq('conversation_id', conversationId)
-        .eq('tag_id', tagId);
+        .from('contacts')
+        .update({ tags: newTags })
+        .eq('id', conv.contact_id);
 
       if (error) throw error;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['conversation-tags'] });
+      queryClient.invalidateQueries({ queryKey: ['contact-tags'] });
       toast.success('Tag removida');
     },
-    onError: () => {
-      toast.error('Erro ao remover tag');
-    },
-  });
-
-  // Create new tag
-  const createTag = useMutation({
-    mutationFn: async ({ name, color, category }: { name: string; color: string; category?: string }) => {
-      // Get tenant_id
-      const { data: userRole } = await supabase
-        .from('user_roles')
-        .select('tenant_id')
-        .eq('user_id', user?.id)
-        .single();
-
-      if (!userRole) throw new Error('No tenant found');
-
-      const { data, error } = await supabase
-        .from('conversation_tags')
-        .insert({
-          tenant_id: userRole.tenant_id,
-          name,
-          color,
-          category: category || 'custom',
-        })
-        .select()
-        .single();
-
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['conversation-tags'] });
-      toast.success('Tag criada');
-    },
-    onError: () => {
-      toast.error('Erro ao criar tag');
-    },
+    onError: () => toast.error('Erro ao remover tag'),
   });
 
   return {
-    availableTags: availableTags.data || [],
-    conversationTags: conversationTags.data || [],
-    isLoading: availableTags.isLoading || conversationTags.isLoading,
+    // Mapeia as tags (strings) para objetos com cor
+    tags: (conversationTags.data || []).map(tagName => {
+      const predefined = PREDEFINED_TAGS.find(t => t.name === tagName);
+      return {
+        name: tagName,
+        color: predefined ? predefined.color : '#64748b' // Cinza se for personalizada
+      };
+    }),
+    isLoading: conversationTags.isLoading,
     addTag,
     removeTag,
-    createTag,
+    availableTags: PREDEFINED_TAGS // Lista para o dropdown
   };
-};
+};    

@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { MessageSquare, Zap, Clock, BarChart3, Users, Shield, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/hooks/useLanguage";
+import LOGO_PATH from "../../public/logo.png";
 
 const Features = () => {
   const navigate = useNavigate();
@@ -58,8 +59,8 @@ const Features = () => {
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate('/')}>
-            <MessageSquare className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl">AutoAtende</span>
+           
+            <img src={LOGO_PATH} alt="" className="h-12"/>
           </div>
           <div className="flex items-center gap-4">
             <Button variant="ghost" onClick={() => navigate('/')}>Voltar</Button>
@@ -166,11 +167,11 @@ const Features = () => {
       <footer className="border-t py-8 bg-background/95">
         <div className="container flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-primary" />
-            <span className="font-bold">AutoAtende</span>
+            
+            <img src={LOGO_PATH} alt="" className="h-12"/>
           </div>
           <p className="text-sm text-muted-foreground">
-            © 2024 AutoAtende. {t('landing:footer.rights')}
+            © 2024 ImigraFlow. {t('landing:footer.rights')}
           </p>
         </div>
       </footer>

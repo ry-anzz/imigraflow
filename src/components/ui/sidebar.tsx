@@ -156,7 +156,8 @@ const Sidebar = React.forwardRef<
         <SheetContent
           data-sidebar="sidebar"
           data-mobile="true"
-          className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          // --- MUDANÇA AQUI: Defini bg-white para claro e dark:bg-[#110a2d] para escuro ---
+          className="w-[--sidebar-width] bg-white dark:bg-[#110a2d] p-0 text-sidebar-foreground [&>button]:hidden"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,

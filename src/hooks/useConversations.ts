@@ -15,7 +15,7 @@ export interface Conversation {
   is_ai_active: boolean;
   assigned_to: string | null;
   unread_count: number;
-  provider: "twilio" | "meta";
+  provider: "twilio" | "meta" | "evolution"; // Adicionei evolution aqui
   contact: {
     id: string;
     name: string | null;
@@ -54,13 +54,17 @@ export const useConversations = (filters?: ConversationFilters) => {
         query = query.eq("status", filters.status);
       }
 
+      // --- CORREÇÃO IMPORTANTE AQUI ---
       if (filters?.isTransferred) {
-        query = query.eq("is_ai_active", false).not("assigned_to", "is", null);
+        // Antes estava filtrando por 'assigned_to' não nulo.
+        // Agora filtramos por status 'pending', que é como o robô marca a transferência.
+        query = query.eq("status", "pending");
       }
 
       if (filters?.search) {
         const searchTerm = `%${filters.search}%`;
-        query = query.or(`contact.name.ilike.${searchTerm},contact.phone_number.ilike.${searchTerm}`);
+        // Pesquisa no nome do contato ou telefone
+        query = query.or(`contact.name.ilike.${searchTerm},contact.phone_number.ilike.${searchTerm}`, { foreignTable: 'contact' });
       }
 
       const { data, error } = await query;
@@ -104,6 +108,7 @@ export const useConversations = (filters?: ConversationFilters) => {
           phone_number: phoneNumber,
           tenant_id: userRole.tenant_id,
           status: 'active',
+          provider: 'evolution' // Define padrão como evolution se criar manual
         })
         .select()
         .single();

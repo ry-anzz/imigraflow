@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useContacts, contactSchema, ContactFormData } from "@/hooks/useContacts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+// 1. IMPORTANTE: Importar a lista de cores
+import { PREDEFINED_TAGS } from "@/hooks/useConversationTags"; 
 import {
   Table,
   TableBody,
@@ -248,15 +250,28 @@ export default function Contatos() {
                   </TableCell>
                   <TableCell>{contact.phone_number}</TableCell>
                   <TableCell>{contact.email || "-"}</TableCell>
+                  
+                  {/* --- AQUI ESTÁ A LÓGICA DE CORES APLICADA --- */}
                   <TableCell>
                     <div className="flex gap-1 flex-wrap">
-                      {contact.tags?.map((tag, i) => (
-                        <Badge key={i} variant="secondary">
-                          {tag}
-                        </Badge>
-                      ))}
+                      {contact.tags?.map((tagName: string, i: number) => {
+                        // Busca a cor correspondente
+                        const tagInfo = PREDEFINED_TAGS.find(t => t.name === tagName);
+                        const bg = tagInfo ? tagInfo.color : '#64748b'; // Cinza se não achar
+
+                        return (
+                          <Badge 
+                            key={i} 
+                            style={{ backgroundColor: bg }}
+                            className="text-white hover:opacity-90 border-0"
+                          >
+                            {tagName}
+                          </Badge>
+                        );
+                      })}
                     </div>
                   </TableCell>
+
                   <TableCell>
                     {contact.last_interaction_at
                       ? format(new Date(contact.last_interaction_at), "dd/MM/yyyy", {
